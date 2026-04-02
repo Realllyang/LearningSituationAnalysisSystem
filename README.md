@@ -238,6 +238,3 @@ api/sample_data_template.csv
 - 学习行为分析课程项目
 - 前后端分离项目练习
 
-## License
-
-如需开源发布，建议补充你的许可证信息，例如 `MIT`。
