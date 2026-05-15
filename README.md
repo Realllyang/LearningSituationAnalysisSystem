@@ -23,7 +23,8 @@ student-learning-app/
 │   ├── tests/                  # 接口测试
 │   ├── Dockerfile              # 后端镜像构建文件
 │   ├── SimHei.ttf              # 中文字体
-│   └── sample_data_template.csv
+│   ├── sample_data_template.csv
+│   └── sample_data_50.csv       # 50 条脱敏测试数据
 ├── src/                        # 前端源码
 ├── .github/workflows/ci.yml    # GitHub Actions
 ├── docker-compose.yml          # 本地容器化编排
@@ -163,6 +164,9 @@ pytest api/tests -q
 可直接使用脱敏样例：
 
 - [api/sample_data_template.csv](/Users/realllyang/毕设内容/student-learning-app/api/sample_data_template.csv)
+- [api/sample_data_50.csv](/Users/realllyang/毕设内容/student-learning-app/api/sample_data_50.csv)
+
+其中 `sample_data_50.csv` 包含 50 条学生记录，覆盖 2 个班级和多个学习表现层次，适合测试上传、分析、聚类和报告生成完整链路。
 
 ## GitHub Actions
 

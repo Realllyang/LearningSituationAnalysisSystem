@@ -65,6 +65,8 @@ docker compose up --build
 - 后端：`http://localhost:8000`
 - API 文档：`http://localhost:8080/docs`
 
+本地 Docker 部署已完成实机验证：前端、后端探活接口和上传-分析-聚类-报告生成链路均可正常访问。首次构建会下载 Node、Nginx、Python 和科学计算依赖，耗时较长属于正常情况。
+
 ### 停止
 
 ```bash
