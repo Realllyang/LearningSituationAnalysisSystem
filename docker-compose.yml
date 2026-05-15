@@ -1,0 +1,33 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    container_name: learning-situation-backend
+    environment:
+      APP_CORS_ORIGINS: http://localhost:8080,http://localhost:5173
+      APP_DATA_DIR: /app/data/uploaded_data
+      APP_STATIC_DIR: /app/data/static
+      APP_DOWNLOAD_DIR: /app/data/downloads
+      APP_FONT_PATH: /app/api/SimHei.ttf
+      APP_RELOAD: "false"
+    volumes:
+      - ./runtime/uploaded_data:/app/data/uploaded_data
+      - ./runtime/static:/app/data/static
+      - ./runtime/downloads:/app/data/downloads
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend.Dockerfile
+      args:
+        VITE_API_BASE_URL: /api
+    container_name: learning-situation-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"

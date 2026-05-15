@@ -13,7 +13,10 @@ dist-ssr
 *.local
 __pycache__/
 *.pyc
+.pytest_cache/
 .DS_Store
+.venv/
+runtime/
 
 # Editor directories and files
 .vscode/*

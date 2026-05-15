@@ -1,19 +1,22 @@
 <template>
   <div class="upload-container">
     <h2>数据上传</h2>
-    
+
     <div class="upload-box">
-      <div class="upload-area" 
-           @drop.prevent="handleDrop"
-           @dragover.prevent
-           @dragenter.prevent>
-        
-        <input type="file" 
-               ref="fileInput"
-               @change="handleFileChange"
-               accept=".csv,.xlsx,.xls"
-               style="display: none">
-        
+      <div
+        class="upload-area"
+        @drop.prevent="handleDrop"
+        @dragover.prevent
+        @dragenter.prevent
+      >
+        <input
+          ref="fileInput"
+          type="file"
+          accept=".csv,.xlsx,.xls"
+          style="display: none"
+          @change="handleFileChange"
+        >
+
         <div class="upload-content" @click="triggerFileInput">
           <i class="el-icon-upload"></i>
           <div class="upload-text">
@@ -28,30 +31,32 @@
         </div>
       </div>
 
-      <el-button type="primary" 
-                 :disabled="!file" 
-                 @click="uploadFile"
-                 :loading="uploading">
+      <el-button
+        type="primary"
+        :disabled="!file"
+        :loading="uploading"
+        @click="uploadFile"
+      >
         {{ uploading ? '上传中...' : '开始上传' }}
       </el-button>
     </div>
 
-    <!-- 上传结果提示 -->
     <el-alert
       v-if="uploadStatus.show"
       :title="uploadStatus.message"
       :type="uploadStatus.type"
       show-icon
-      @close="uploadStatus.show = false">
-    </el-alert>
+      @close="uploadStatus.show = false"
+    />
   </div>
 </template>
 
 <script>
-import { ref, reactive } from 'vue'
-import { useStore } from 'vuex'
+import { reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { useStore } from 'vuex'
 import axios from 'axios'
+import { apiUrl } from '../config/api'
 
 export default {
   name: 'Upload',
@@ -64,15 +69,13 @@ export default {
     const uploadStatus = reactive({
       show: false,
       message: '',
-      type: 'success'
+      type: 'success',
     })
 
-    // 触发文件选择
     const triggerFileInput = () => {
       fileInput.value.click()
     }
 
-    // 处理文件选择
     const handleFileChange = (event) => {
       const selectedFile = event.target.files[0]
       if (selectedFile) {
@@ -80,7 +83,6 @@ export default {
       }
     }
 
-    // 处理拖拽
     const handleDrop = (event) => {
       const droppedFile = event.dataTransfer.files[0]
       if (droppedFile) {
@@ -88,34 +90,29 @@ export default {
       }
     }
 
-    // 上传文件
     const uploadFile = async () => {
       if (!file.value) return
-      
+
       uploading.value = true
       const formData = new FormData()
       formData.append('file', file.value)
 
       try {
-        const response = await axios.post('http://localhost:8000/api/upload', formData)
-        
-        // 存储文件ID到Vuex
+        const response = await axios.post(apiUrl('/upload'), formData)
+
         store.commit('setUploadedFile', {
           id: response.data.file_id,
-          name: file.value.name
+          name: file.value.name,
         })
-
-        // 将文件ID也保存到 localStorage
         localStorage.setItem('uploadedFileId', response.data.file_id)
 
         uploadStatus.show = true
         uploadStatus.message = '文件上传成功'
         uploadStatus.type = 'success'
 
-        // 延迟跳转到可视化页面
         setTimeout(() => {
           router.push('/visualization')
-        }, 1500)
+        }, 1000)
       } catch (err) {
         uploadStatus.show = true
         uploadStatus.message = err.response?.data?.detail || '上传失败'
@@ -133,9 +130,9 @@ export default {
       triggerFileInput,
       handleFileChange,
       handleDrop,
-      uploadFile
+      uploadFile,
     }
-  }
+  },
 }
 </script>
 
@@ -182,4 +179,4 @@ export default {
 .el-alert {
   margin-top: 20px;
 }
-</style> 
+</style>

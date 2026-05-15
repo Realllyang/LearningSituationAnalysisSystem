@@ -1,18 +1,12 @@
 import pandas as pd
+import matplotlib
+
+matplotlib.use("Agg")
+
 import matplotlib.pyplot as plt
 import seaborn as sns
 from datetime import datetime
 import os
-
-import matplotlib.font_manager as fm
-
-for font in fm.findSystemFonts(fontpaths=None, fontext='ttf'):
-    try:
-        print(fm.FontProperties(fname=font).get_name())
-    except Exception as e:
-        print(f"跳过损坏字体: {font} -> {e}")
-
-
 
 # 设置中文字体
 plt.rcParams['font.sans-serif'] = ['SimSun']  # 宋体

@@ -19,7 +19,9 @@ export default createStore({
     },
     setUploadedFile(state, file) {
       state.uploadedFile = file
-      console.log('File ID stored in Vuex:', file.id)
+      if (file?.id) {
+        console.log('File ID stored in Vuex:', file.id)
+      }
     },
     setAnalysisData(state, data) {
       state.analysisData = data
