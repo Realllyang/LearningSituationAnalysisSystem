@@ -1,6 +1,6 @@
 # 学情分析系统
 
-一个面向教学场景的学生学习数据分析平台，支持学习数据上传、统计分析、学习行为聚类和报告生成。当前仓库已经补齐本地运行、Docker 部署、接口测试和 GitHub Actions 自动化构建所需基础文件，适合继续做毕设包装、答辩演示和工程化展示。
+一个面向教学场景的学生学习数据分析平台，支持学习数据上传、统计分析、学习行为聚类和报告生成。当前仓库存放本地运行、Docker 部署、接口测试和 GitHub Actions 自动化构建所需基础文件。
 
 ## 当前能力
 
@@ -38,7 +38,7 @@ student-learning-app/
 
 ## 环境变量
 
-项目默认值已经足够本地运行，但建议按 `.env.example` 明确配置。
+按 `.env.example` 明确配置。
 
 ### 前端
 
@@ -185,15 +185,3 @@ pytest api/tests -q
 - [docs/api.md](/Users/realllyang/毕设内容/student-learning-app/docs/api.md)
 - [docs/deployment.md](/Users/realllyang/毕设内容/student-learning-app/docs/deployment.md)
 
-## 当前已知限制
-
-- 登录仍然是前端模拟登录，未接入真实认证
-- 当前报告导出仍为 PNG，未做更完整的 PDF/Excel 产品化输出
-- 前端主要面向管理员/教师视角，学生视角未完全开放
-
-## 后续建议
-
-- 增加数据库和真实用户权限体系
-- 将图表和报告结果与用户会话进一步绑定
-- 为前端增加更系统的单元测试和 E2E 测试
-- 在 CI 中补充镜像推送、版本号和发布流程
